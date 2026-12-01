@@ -5,6 +5,9 @@ import time
 from pathlib import Path
 
 import httpx
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 BASE = os.getenv('API_URL', 'http://127.0.0.1:8007')
 ROOT = Path(__file__).resolve().parents[1]

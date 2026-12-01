@@ -1,40 +1,39 @@
 {
   "accepted": [
     {
-      "job_id": "7b488c56-09de-4a45-9b24-5431af5ea629",
+      "job_id": "e34454cd-54b1-4f1d-878e-59c909d72a91",
       "status": "PENDING",
-      "accepted_after_seconds": 0.05854316700424533
+      "accepted_after_seconds": 0.04483329100185074
     },
     {
-      "job_id": "348d6142-3be7-4c87-b72d-253879e80828",
+      "job_id": "22f0bafe-0a37-41d7-9ff3-15fad3db9ff0",
       "status": "PENDING",
-      "accepted_after_seconds": 0.057249582998338155
+      "accepted_after_seconds": 0.04340079100802541
     },
     {
-      "job_id": "4c06c0c1-c3f7-4252-8fa0-ae683e692650",
+      "job_id": "9613c1af-3274-4501-9d5c-e4cef5683ad8",
       "status": "PENDING",
-      "accepted_after_seconds": 0.058663999996497296
+      "accepted_after_seconds": 0.04553483298514038
     },
     {
-      "job_id": "c4b4ce87-f438-4540-a9ae-222a06bf4bcb",
+      "job_id": "272859f5-d67b-4dbe-a3f3-e0ab56d96c58",
       "status": "PENDING",
-      "accepted_after_seconds": 0.05883650000032503
+      "accepted_after_seconds": 0.045362083008512855
     },
     {
-      "job_id": "7cb1eb5f-8783-4c1c-a0ea-27bb50798657",
+      "job_id": "76ffea2c-ff89-4bf9-ab68-6aa4fb35dd0b",
       "status": "PENDING",
-      "accepted_after_seconds": 0.05901387499761768
+      "accepted_after_seconds": 0.045140166010241956
     }
   ],
   "jobs": [
     {
-      "job_id": "7b488c56-09de-4a45-9b24-5431af5ea629",
+      "job_id": "e34454cd-54b1-4f1d-878e-59c909d72a91",
+      "updated_at": "2026-12-01T22:43:45.641294+00:00",
       "interrupts": [],
-      "trace_id": "5c7cc052316e06b120ec88792d9a4e25",
-      "status": "DONE",
-      "updated_at": "2026-11-19T19:19:26.219134+00:00",
+      "created_at": "2026-12-01T22:37:46.758773+00:00",
       "result": {
-        "job_id": "7b488c56-09de-4a45-9b24-5431af5ea629",
+        "job_id": "e34454cd-54b1-4f1d-878e-59c909d72a91",
         "action": "analyze",
         "approved": false,
         "published": false,
@@ -127,21 +126,21 @@
         "task_completed": true,
         "final_answer": "El chunking divide el documento y el solapamiento conserva contexto [chunking.md]. Para 2000 tokens, ventanas de 500 y solapamiento de 50, el avance es 450 tokens. Se necesitan 5 fragmentos: 1 + ceil(max(0, 2000 - 500) / 450) [dimensionamiento.md]. Es una estimación de ventanas fijas; un splitter que respeta párrafos puede producir otra cantidad."
       },
+      "status": "DONE",
       "payload": {
         "request": "Investigá chunking con solapamiento. Calculá las ventanas fijas para 2000 tokens, tamaño 500 y solapamiento 50. Citá fuentes.",
         "action": "analyze",
         "batch": "carga5"
       },
-      "created_at": "2026-11-19T19:16:53.335068+00:00"
+      "trace_id": "3d43f517488a2468b53fa8fabad97fe7"
     },
     {
-      "job_id": "348d6142-3be7-4c87-b72d-253879e80828",
+      "job_id": "22f0bafe-0a37-41d7-9ff3-15fad3db9ff0",
+      "updated_at": "2026-12-01T22:39:11.754685+00:00",
       "interrupts": [],
-      "trace_id": "1db5c18137c45dff72f93ddaf301e025",
-      "status": "DONE",
-      "updated_at": "2026-11-19T19:17:42.299225+00:00",
+      "created_at": "2026-12-01T22:37:46.754689+00:00",
       "result": {
-        "job_id": "348d6142-3be7-4c87-b72d-253879e80828",
+        "job_id": "22f0bafe-0a37-41d7-9ff3-15fad3db9ff0",
         "action": "analyze",
         "approved": false,
         "published": false,
@@ -234,21 +233,21 @@
         "task_completed": true,
         "final_answer": "El chunking divide el documento y el solapamiento conserva contexto [chunking.md]. Para 2100 tokens, ventanas de 500 y solapamiento de 50, el avance es 450 tokens. Se necesitan 5 fragmentos: 1 + ceil(max(0, 2100 - 500) / 450) [dimensionamiento.md]. Es una estimación de ventanas fijas; un splitter que respeta párrafos puede producir otra cantidad."
       },
+      "status": "DONE",
       "payload": {
         "request": "Investigá chunking con solapamiento. Calculá las ventanas fijas para 2100 tokens, tamaño 500 y solapamiento 50. Citá fuentes.",
         "action": "analyze",
         "batch": "carga5"
       },
-      "created_at": "2026-11-19T19:16:53.328801+00:00"
+      "trace_id": "433995a74cbeb03c2c35f52467dacbe4"
     },
     {
-      "job_id": "4c06c0c1-c3f7-4252-8fa0-ae683e692650",
+      "job_id": "9613c1af-3274-4501-9d5c-e4cef5683ad8",
+      "updated_at": "2026-12-01T22:40:13.010001+00:00",
       "interrupts": [],
-      "trace_id": "8541ef41dee4a9f7cd442ed73f2122b4",
-      "status": "DONE",
-      "updated_at": "2026-11-19T19:18:32.366764+00:00",
+      "created_at": "2026-12-01T22:37:46.756554+00:00",
       "result": {
-        "job_id": "4c06c0c1-c3f7-4252-8fa0-ae683e692650",
+        "job_id": "9613c1af-3274-4501-9d5c-e4cef5683ad8",
         "action": "analyze",
         "approved": false,
         "published": false,
@@ -341,21 +340,21 @@
         "task_completed": true,
         "final_answer": "El chunking divide el documento y el solapamiento conserva contexto [chunking.md]. Para 2200 tokens, ventanas de 500 y solapamiento de 50, el avance es 450 tokens. Se necesitan 5 fragmentos: 1 + ceil(max(0, 2200 - 500) / 450) [dimensionamiento.md]. Es una estimación de ventanas fijas; un splitter que respeta párrafos puede producir otra cantidad."
       },
+      "status": "DONE",
       "payload": {
         "request": "Investigá chunking con solapamiento. Calculá las ventanas fijas para 2200 tokens, tamaño 500 y solapamiento 50. Citá fuentes.",
         "action": "analyze",
         "batch": "carga5"
       },
-      "created_at": "2026-11-19T19:16:53.332796+00:00"
+      "trace_id": "825fa3357044dd4620bd033bd6284b43"
     },
     {
-      "job_id": "c4b4ce87-f438-4540-a9ae-222a06bf4bcb",
+      "job_id": "272859f5-d67b-4dbe-a3f3-e0ab56d96c58",
+      "updated_at": "2026-12-01T22:41:18.705160+00:00",
       "interrupts": [],
-      "trace_id": "3697eb57de204d877854361e893fa1c6",
-      "status": "DONE",
-      "updated_at": "2026-11-19T19:20:17.188176+00:00",
+      "created_at": "2026-12-01T22:37:46.757406+00:00",
       "result": {
-        "job_id": "c4b4ce87-f438-4540-a9ae-222a06bf4bcb",
+        "job_id": "272859f5-d67b-4dbe-a3f3-e0ab56d96c58",
         "action": "analyze",
         "approved": false,
         "published": false,
@@ -448,21 +447,21 @@
         "task_completed": true,
         "final_answer": "El chunking divide el documento y el solapamiento conserva contexto [chunking.md]. Para 2300 tokens, ventanas de 500 y solapamiento de 50, el avance es 450 tokens. Se necesitan 5 fragmentos: 1 + ceil(max(0, 2300 - 500) / 450) [dimensionamiento.md]. Es una estimación de ventanas fijas; un splitter que respeta párrafos puede producir otra cantidad."
       },
+      "status": "DONE",
       "payload": {
         "request": "Investigá chunking con solapamiento. Calculá las ventanas fijas para 2300 tokens, tamaño 500 y solapamiento 50. Citá fuentes.",
         "action": "analyze",
         "batch": "carga5"
       },
-      "created_at": "2026-11-19T19:16:53.336031+00:00"
+      "trace_id": "8695d090a43c19ba55bb81705741be7a"
     },
     {
-      "job_id": "7cb1eb5f-8783-4c1c-a0ea-27bb50798657",
+      "job_id": "76ffea2c-ff89-4bf9-ab68-6aa4fb35dd0b",
+      "updated_at": "2026-12-01T22:42:38.534036+00:00",
       "interrupts": [],
-      "trace_id": "6e3cf6114be7a36b6dd125f8a0232ab4",
-      "status": "DONE",
-      "updated_at": "2026-11-19T19:21:00.595931+00:00",
+      "created_at": "2026-12-01T22:37:46.758097+00:00",
       "result": {
-        "job_id": "7cb1eb5f-8783-4c1c-a0ea-27bb50798657",
+        "job_id": "76ffea2c-ff89-4bf9-ab68-6aa4fb35dd0b",
         "action": "analyze",
         "approved": false,
         "published": false,
@@ -555,12 +554,13 @@
         "task_completed": true,
         "final_answer": "El chunking divide el documento y el solapamiento conserva contexto [chunking.md]. Para 2400 tokens, ventanas de 500 y solapamiento de 50, el avance es 450 tokens. Se necesitan 6 fragmentos: 1 + ceil(max(0, 2400 - 500) / 450) [dimensionamiento.md]. Es una estimación de ventanas fijas; un splitter que respeta párrafos puede producir otra cantidad."
       },
+      "status": "DONE",
       "payload": {
         "request": "Investigá chunking con solapamiento. Calculá las ventanas fijas para 2400 tokens, tamaño 500 y solapamiento 50. Citá fuentes.",
         "action": "analyze",
         "batch": "carga5"
       },
-      "created_at": "2026-11-19T19:16:53.336800+00:00"
+      "trace_id": "00cc118f1b12bc010152f93814baf9ed"
     }
   ]
 }

@@ -63,11 +63,11 @@ python scripts/load_test.py
 
 El script usa `asyncio.gather` para enviar cinco solicitudes, consulta sus estados y guarda `load_results.json`. `WORKERS=1` limita las inferencias simultáneas para el modelo local; las cinco peticiones HTTP se aceptan concurrentemente y su trabajo queda encolado.
 
-En el proyecto `preentrega7-carga5-final`, revisar las trazas del worker, los nodos, las herramientas y los spans LLM. El panel Metrics muestra la latencia p95; la tabla de trazas muestra el costo por ejecución. Las capturas de esa corrida están en `screenshots/`. Se instrumenta el trabajo completo, sin incluir las consultas HTTP de estado en ese proyecto. El p95 de Phoenix corresponde a la ejecución del trabajo, no al tiempo de aceptación HTTP ni a la espera previa en la cola.
+En el proyecto `preentrega7-revision-carga5`, revisar las trazas del worker, los nodos, las herramientas y los spans LLM. El panel Metrics muestra la latencia p95; la tabla de trazas muestra el costo por ejecución. Las capturas de esa corrida están en `screenshots/`. Se instrumenta el trabajo completo, sin incluir las consultas HTTP de estado en ese proyecto. El p95 de Phoenix corresponde a la ejecución del trabajo, no al tiempo de aceptación HTTP ni a la espera previa en la cola.
 
-La corrida incluida completó 5/5 tareas, aceptó las cinco peticiones en menos de 0,06 segundos y registró una latencia p95 de 53,28 segundos, con costo de API USD 0 por ejecución.
+La corrida incluida completó 5/5 tareas, aceptó las cinco peticiones en menos de 0,05 segundos y registró una latencia p95 de 84,00 segundos, con costo de API USD 0 por ejecución.
 
-En la traza de ejemplo de 43,4 segundos, las dos llamadas del supervisor concentran 869 tokens y unos 26,2 segundos; el investigador usa 217 tokens y el analista 471. Las herramientas de consulta y cálculo duran milisegundos: la mayor parte de la latencia se concentra en la inferencia local.
+En la traza de ejemplo de 61 segundos, las dos llamadas del supervisor concentran 867 tokens y unos 37,5 segundos; el investigador usa 218 tokens y el analista 471. Las herramientas de consulta y cálculo duran milisegundos: la mayor parte de la latencia se concentra en la inferencia local.
 
 ## Aprobación humana
 
@@ -104,3 +104,17 @@ Al reiniciar una única instancia de la API, las tareas que estaban en `processi
 ## Docker Compose opcional
 
 `docker compose up --build` levanta Redis, Phoenix y la API. Ollama debe estar ejecutándose en el host y accesible desde Docker mediante `host.docker.internal`. La ejecución verificada de esta entrega es la local indicada arriba.
+
+## Evidencia por requisito
+
+| Requisito | Implementación | Comprobación |
+| --- | --- | --- |
+| API asíncrona y cola | `app/main.py`, `app/storage.py`, `app/worker.py` | `scripts/load_test.py`: cinco POST concurrentes y cinco resultados en `load_results.json` |
+| Estado y checkpoints Redis | `app/checkpoints.py`, `app/storage.py` | `tests/test_api.py`: aprobación después de reiniciar la API |
+| Trazas por nodo | `app/observability.py`, `app/worker.py` | `screenshots/08-revision-traza-agentes.png` |
+| Costos de las cinco ejecuciones | Tokens reales y tarifa local configurada en Phoenix | `screenshots/05-revision-modelo-local.png`, `screenshots/06-revision-cinco-costos.png` |
+| Latencia p95 | Métricas del proyecto de carga en Phoenix | `screenshots/07-revision-latencia-p95.png` |
+| Aprobación externa antes de publicar | `app/hitl.py`, `POST /tasks/{job_id}/approve` | `scripts/hitl_demo.py`, `hitl_result.json`; pruebas de aprobación y rechazo |
+| Errores del worker | `app/worker.py` actualiza `FAILED` | `test_worker_failure_and_endpoint_validation` |
+
+Las capturas 05–08 y los resultados JSON corresponden a la revisión del 1 de diciembre; las capturas 01–04 conservan la corrida original del 19 de noviembre. Las pruebas automatizadas usan un modelo controlado y Redis real; no reemplazan esa corrida con el modelo local.

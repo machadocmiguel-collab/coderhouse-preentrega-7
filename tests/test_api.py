@@ -3,6 +3,7 @@ os.environ['TRACING_ENABLED'] = 'false'
 
 import asyncio
 import time
+from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
 import pytest
@@ -59,7 +60,9 @@ def wait(client, job_id, statuses=('DONE', 'FAILED', 'WAITING_APPROVAL', 'REJECT
 def test_async_api_and_redis_checkpoints(setup):
     client, prefix = setup
     started = time.monotonic()
-    responses = [client.post('/tasks', json={'request': QUESTION}) for _ in range(5)]
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        responses = list(pool.map(lambda _: client.post('/tasks', json={'request': QUESTION}), range(5)))
+    assert len({r.json()['job_id'] for r in responses}) == 5
     assert all(r.status_code == 202 for r in responses)
     assert time.monotonic() - started < 2
     for response in responses:
